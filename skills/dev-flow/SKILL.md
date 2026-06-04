@@ -36,6 +36,26 @@ G1 和 G_SPEC 均为 **HARD-GATE**，未通过前任何实现动作均不得发�
 
 ---
 
+## 输出规范
+
+向用户展示文件路径时：
+- 路径**单独成行**，不与其他文字拼在同一行
+- 路径后**不加句号**
+- 使用 inline code 格式（反引号包裹）
+
+示例：
+```
+✅ 正确：
+Design doc 已提交到
+
+`specs/004-modularize/design.md`
+
+❌ 错误：
+Design doc 已提交到 `specs/004-modularize/design.md`。
+```
+
+---
+
 ## Step 1：方向确认 〔G1 HARD-GATE〕
 
 **调用 `brainstorming` skill。**
