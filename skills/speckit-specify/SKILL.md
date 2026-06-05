@@ -19,6 +19,41 @@ $ARGUMENTS
 
 You **MUST** consider the user input before proceeding (if not empty).
 
+## Interaction Output Contract
+
+When this skill is used as part of a larger workflow such as `dev-flow`, make the current step visible to the human.
+
+### Stage Header
+
+Before beginning the main work, output:
+
+```text
+当前阶段：需求规格
+当前目标：把需求整理成清晰、可验证的 spec
+你现在需要：通常等待；如果出现澄清问题则回答
+当前产物：design.md（如有）或功能描述
+下一步：spec.md 生成完成后，进入澄清或技术方案阶段
+```
+
+### Clarification Pause
+
+If `[NEEDS CLARIFICATION]` items remain and user input is required, explicitly say:
+
+```text
+当前需要你回答澄清问题后，才能继续完善 spec。
+回答完成后：我会更新 `spec.md` 并重新检查是否可以进入下一步。
+```
+
+### Handoff Output
+
+When this skill completes, output a short summary that states:
+
+- what was completed
+- where `spec.md` was written
+- where the checklist was written
+- whether clarification is still needed
+- what the next step is and why
+
 ## Pre-Execution Checks
 
 **Check for extension hooks (before specification)**:
@@ -235,6 +270,15 @@ Given that feature description, do this:
    - `SPEC_FILE` — the spec file path
    - Checklist results summary
    - Readiness for the next phase (`/speckit-clarify` or `/speckit-plan`)
+
+   Use a visible handoff summary such as:
+
+   ```text
+   本阶段完成：需求规格已生成
+   产物位置：`{SPEC_FILE}`、`{SPECIFY_FEATURE_DIRECTORY}/checklists/requirements.md`
+   下一步：进入 `/speckit-clarify` 或 `/speckit-plan`
+   原因：先消除剩余歧义；若无歧义，则进入技术方案阶段
+   ```
 
 9. **Check for extension hooks**: After reporting completion, check if `.specify/extensions.yml` exists in the project root.
    - If it exists, read it and look for entries under the `hooks.after_specify` key

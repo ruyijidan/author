@@ -19,6 +19,42 @@ $ARGUMENTS
 
 You **MUST** consider the user input before proceeding (if not empty).
 
+## Interaction Output Contract
+
+When this skill is used inside `dev-flow` or a similar orchestrated workflow, make task generation visible to the human.
+
+### Stage Header
+
+Before beginning the main work, output:
+
+```text
+当前阶段：任务拆解
+当前目标：把已确认的需求和方案拆成可执行任务
+你现在需要：通常等待；若需要额外约束则补充说明
+当前产物：spec.md、plan.md 以及其他设计产物（如有）
+下一步：tasks.md 生成完成后，进入实现阶段
+```
+
+### Clarification Pause
+
+If task generation cannot proceed cleanly because design artifacts are missing or inconsistent, explicitly say:
+
+```text
+当前还不能稳定生成 tasks.md。
+原因：{缺少 plan / spec 与 plan 不一致 / 关键设计产物缺失}
+需要你提供或修正：{缺失文档 / 约束 / 决策}
+补充后：我会继续生成 `tasks.md` 并准备进入实现阶段。
+```
+
+### Handoff Output
+
+When this skill completes, output a short summary that states:
+
+- what was completed
+- where `tasks.md` was written
+- how many tasks were generated
+- what the next step is and why
+
 ## Pre-Execution Checks
 
 **Check for extension hooks (before tasks generation)**:
@@ -94,6 +130,15 @@ You **MUST** consider the user input before proceeding (if not empty).
    - Independent test criteria for each story
    - Suggested MVP scope (typically just User Story 1)
    - Format validation: Confirm ALL tasks follow the checklist format (checkbox, ID, labels, file paths)
+
+   Use a visible handoff summary such as:
+
+   ```text
+   本阶段完成：任务清单已生成
+   产物位置：`{FEATURE_DIR}/tasks.md`
+   下一步：进入实现阶段
+   原因：现在已经可以按任务顺序连续实现、测试和评审
+   ```
 
 6. **Check for extension hooks**: After tasks.md is generated, check if `.specify/extensions.yml` exists in the project root.
    - If it exists, read it and look for entries under the `hooks.after_tasks` key
