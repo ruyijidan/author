@@ -47,6 +47,17 @@ This copies all skills into your project's `.claude/skills/` directory.
 /dev-flow describe what you want to build
 ```
 
+## Docs
+
+If you are new to `author`, start here:
+
+- [Quickstart](./docs/quickstart.md)
+- [Specification template](./docs/templates/spec-template.md)
+- [Plan template](./docs/templates/plan-template.md)
+- [G_SPEC review template](./docs/templates/g-spec-review-template.md)
+- [Skills index](./docs/skills/index.md)
+- [Documentation experience proposal](./docs/documentation-experience-proposal.md)
+
 ## Skills included
 
 - `dev-flow` — the orchestration layer
@@ -56,3 +67,11 @@ This copies all skills into your project's `.claude/skills/` directory.
 - `finishing-a-development-branch` — branch completion
 - `test-driven-development` — TDD enforcement
 - Supporting: `requesting-code-review`, `using-git-worktrees`, `verification-before-completion`, and more
+
+## Regenerate Skill Docs
+
+The human-readable skills catalog can be regenerated with:
+
+```bash
+python3 scripts/generate_skill_docs.py
+```

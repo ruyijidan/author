@@ -13,6 +13,48 @@ Execute plan by dispatching fresh subagent per task, with two-stage review after
 
 **Continuous execution:** Do not pause to check in with your human partner between tasks. Execute all tasks from the plan without stopping. The only reasons to stop are: BLOCKED status you cannot resolve, ambiguity that genuinely prevents progress, or all tasks complete. "Should I continue?" prompts and progress summaries waste their time — they asked you to execute the plan, so execute it.
 
+## Interaction Output Contract
+
+This skill should keep the human informed without repeatedly asking for permission.
+
+### Stage Header
+
+Before execution begins, output:
+
+```text
+当前阶段：实现
+当前目标：按任务清单连续实现、测试和评审
+你现在需要：通常等待；仅在 NEEDS_CONTEXT、BLOCKED 或 bug 确认时介入
+当前产物：tasks.md
+下一步：全部任务完成后进入收尾和 specs 收口
+```
+
+### Allowed Interruptions
+
+Do not stop for routine progress updates. Only interrupt the human when one of these is true:
+
+- `NEEDS_CONTEXT`
+- `BLOCKED`
+- a genuine bug requires confirmation of scope or correctness
+
+When interrupting, explicitly say:
+
+```text
+当前无法继续连续执行。
+原因：{NEEDS_CONTEXT / BLOCKED / bug 需要确认}
+需要你提供：{缺失信息 / 决策 / bug 边界}
+补充后：我会继续当前任务，而不是重启整个流程。
+```
+
+### Handoff Output
+
+When all tasks and reviews are complete, output a short summary that states:
+
+- what was completed
+- whether all task-level reviews passed
+- whether final code review passed
+- what the next step is and why
+
 ## When to Use
 
 ```dot
@@ -263,6 +305,17 @@ Done!
 **If subagent fails task:**
 - Dispatch fix subagent with specific instructions
 - Don't try to fix manually (context pollution)
+
+## Completion Handoff
+
+At the end of the full implementation run, provide a visible handoff summary such as:
+
+```text
+本阶段完成：任务实现、测试和评审已完成
+产物位置：代码改动、测试结果、相关提交记录
+下一步：进入 `finishing-a-development-branch`，然后回到 specs 收口
+原因：代码已经完成，现在需要收尾并沉淀本次实现事实
+```
 
 ## Integration
 

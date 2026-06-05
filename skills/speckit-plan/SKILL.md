@@ -19,6 +19,41 @@ $ARGUMENTS
 
 You **MUST** consider the user input before proceeding (if not empty).
 
+## Interaction Output Contract
+
+When this skill is used inside `dev-flow` or a similar orchestrated workflow, make planning progress explicit to the human.
+
+### Stage Header
+
+Before beginning the main work, output:
+
+```text
+当前阶段：技术方案
+当前目标：把 spec 转成可落地的 plan
+你现在需要：通常等待；若缺少前提或约束，则补充上下文
+当前产物：spec.md
+下一步：plan.md 生成完成后，进入 G_SPEC 规格评审
+```
+
+### Clarification Pause
+
+If planning cannot proceed cleanly because key assumptions are unknown, explicitly say:
+
+```text
+当前还不能稳定完成 plan。
+需要你补充：{缺失前提 / 关键约束 / 决策偏好}
+补充后：我会继续完善 `plan.md` 并准备进入 G_SPEC。
+```
+
+### Handoff Output
+
+When this skill completes, output a short summary that states:
+
+- what was completed
+- where `plan.md` was written
+- what related artifacts were generated
+- what the next step is and why
+
 ## Pre-Execution Checks
 
 **Check for extension hooks (before planning)**:
@@ -70,6 +105,15 @@ You **MUST** consider the user input before proceeding (if not empty).
    - Re-evaluate Constitution Check post-design
 
 4. **Stop and report**: Command ends after Phase 2 planning. Report branch, IMPL_PLAN path, and generated artifacts.
+
+   Use a visible handoff summary such as:
+
+   ```text
+   本阶段完成：技术方案已生成
+   产物位置：`{IMPL_PLAN}` 及相关设计产物
+   下一步：进入 G_SPEC 规格评审
+   原因：现在需要确认需求明确、方案合理、影响与测试补充项清楚后再开工
+   ```
 
 5. **Check for extension hooks**: After reporting, check if `.specify/extensions.yml` exists in the project root.
    - If it exists, read it and look for entries under the `hooks.after_plan` key
