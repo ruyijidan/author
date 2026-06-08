@@ -51,6 +51,12 @@
 /dev-flow 给 CLI 增加一个 show-status 命令，用户可以快速查看当前仓库和执行环境状态
 ```
 
+如果你这次只想先把方向、需求和方案跑清楚，不进入实现，可以改用：
+
+```text
+/spec-phase 给 CLI 增加一个 show-status 命令，先只完成宪章、spec、plan 和 G_SPEC 评审
+```
+
 ## 4. 运行后会发生什么
 
 `author` 默认会按这条链路推进：
@@ -69,6 +75,21 @@
    AI 连续实现、测试、review
 7. `spec-merge`
    把这次真正落地的知识沉淀回主规范
+
+如果你使用的是 `spec-phase`，则只会跑到这里：
+
+1. `constitution`
+   先确定这次规划必须遵守的原则
+2. `speckit-specify`
+   把需求写清楚，产出 `spec.md`
+3. `speckit-clarify`
+   如有歧义则继续澄清
+4. `speckit-plan`
+   把技术方案写清楚，产出 `plan.md`
+5. `G_SPEC`
+   审核“需求是否明确、方案是否合理、影响是否清楚”
+
+然后停止，不进入 `tasks` 和实现。
 
 现在这条主链已经开始统一交互提示。你在关键步骤通常会看到：
 
@@ -166,6 +187,7 @@ G_SPEC 是整条流程里最关键的止损点之一。很多返工，本质上�
 
 如果你准备完整跑一次流程，建议同时看这几个模板：
 
+- [constitution-template.md](/data/ji/code/author/docs/templates/constitution-template.md:1)
 - [spec-template.md](/data/ji/code/author/docs/templates/spec-template.md:1)
 - [plan-template.md](/data/ji/code/author/docs/templates/plan-template.md:1)
 - [g-spec-review-template.md](/data/ji/code/author/docs/templates/g-spec-review-template.md:1)
@@ -175,6 +197,17 @@ G_SPEC 是整条流程里最关键的止损点之一。很多返工，本质上�
 - 阶段头
 - Gate 固定回复格式
 - 步骤完成后的交接提示
+
+## 10. 什么时候用 spec-phase，什么时候用 dev-flow
+
+如果你现在只想先把方向、需求、方案和 `G_SPEC` 跑完，不进入实现，用：
+
+- [spec-phase vs dev-flow](./spec-phase-vs-dev-flow.md)
+
+简单说：
+
+- 只做 planning，用 `spec-phase`
+- 要一路做到实现和收口，用 `dev-flow`
 
 ## 9. 一句话版使用建议
 

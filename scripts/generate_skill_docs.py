@@ -18,7 +18,7 @@ CATEGORY_CONFIG = [
     (
         "入口与总编排",
         "从哪里开始，以及如何把一次需求推进完整流程。",
-        {"dev-flow"},
+        {"dev-flow", "spec-phase"},
     ),
     (
         "方向与需求阶段",
@@ -56,7 +56,11 @@ CATEGORY_CONFIG = [
 QUESTION_MAP = [
     (
         "我有一个功能想法，但还没整理清楚",
-        ["dev-flow", "brainstorming"],
+        ["dev-flow", "spec-phase", "brainstorming"],
+    ),
+    (
+        "我只想先把宪章、spec、plan 和 G_SPEC 跑完，不进入实现",
+        ["spec-phase"],
     ),
     (
         "我已经知道要做什么，想把需求写清楚",

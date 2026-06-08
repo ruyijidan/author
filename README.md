@@ -47,6 +47,12 @@ This copies all skills into your project's `.claude/skills/` directory.
 /dev-flow describe what you want to build
 ```
 
+If you only want the planning half and do not want to enter implementation yet:
+
+```
+/spec-phase describe what you want to plan
+```
+
 ## Docs
 
 If you are new to `author`, start here:
@@ -54,13 +60,16 @@ If you are new to `author`, start here:
 - [Quickstart](./docs/quickstart.md)
 - [Specification template](./docs/templates/spec-template.md)
 - [Plan template](./docs/templates/plan-template.md)
+- [Constitution template](./docs/templates/constitution-template.md)
 - [G_SPEC review template](./docs/templates/g-spec-review-template.md)
+- [spec-phase vs dev-flow](./docs/spec-phase-vs-dev-flow.md)
 - [Skills index](./docs/skills/index.md)
 - [Documentation experience proposal](./docs/documentation-experience-proposal.md)
 
 ## Skills included
 
 - `dev-flow` — the orchestration layer
+- `spec-phase` — planning-only front-half flow
 - `brainstorming` — direction exploration
 - `speckit-specify/clarify/plan/tasks` — spec-kit suite
 - `subagent-driven-development` — parallel AI execution

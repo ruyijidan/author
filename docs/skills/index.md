@@ -27,6 +27,8 @@
 
 - [`dev-flow`](./dev-flow.md)  
   AI 辅助开发全流程编排。整合 brainstorming（方向）→ Spec Kit（规划）→ 规格评审→ subagent-driven-development（执行）→ spec-merge（知识沉淀）。人工 Gate 共 3-4 个。
+- [`spec-phase`](./spec-phase.md)  
+  只跑前半流程：初始化上下文 → constitution → spec → clarify → plan → G_SPEC，之后停止，不进入 tasks 或实现。
 
 ### 方向与需求阶段
 
@@ -92,7 +94,12 @@
 ### 我有一个功能想法，但还没整理清楚
 
 - [`dev-flow`](./dev-flow.md)
+- [`spec-phase`](./spec-phase.md)
 - [`brainstorming`](./brainstorming.md)
+
+### 我只想先把宪章、spec、plan 和 G_SPEC 跑完，不进入实现
+
+- [`spec-phase`](./spec-phase.md)
 
 ### 我已经知道要做什么，想把需求写清楚
 
